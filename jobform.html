@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job Application Form</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: #f4f7fa;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .form-container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0px 6px 18px rgba(0, 0, 0, 0.1);
+      width: 400px;
+      transition: 0.3s;
+    }
+
+    .form-container:hover {
+      transform: translateY(-5px);
+      box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    label {
+      font-weight: 600;
+      margin-bottom: 6px;
+      display: block;
+      color: #555;
+    }
+
+    select, input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 18px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      outline: none;
+      transition: 0.3s;
+      font-size: 15px;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: #007bff;
+      box-shadow: 0px 0px 6px rgba(0, 123, 255, 0.3);
+    }
+
+    textarea {
+      resize: none;
+      height: 80px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      background: #007bff;
+      color: #fff;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #0056b3;
+    }
+
+    .success-message {
+      display: none;
+      text-align: center;
+      margin-top: 15px;
+      font-weight: 600;
+      color: green;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h2>Job Application Form</h2>
+    <form id="jobForm">
+      <label for="job">Which Job Applying For?</label>
+      <select id="job" required>
+        <option value="">-- Select Job --</option>
+        <option value="Frontend Developer">Frontend Developer</option>
+        <option value="Backend Developer">Backend Developer</option>
+        <option value="Full Stack Developer">Full Stack Developer</option>
+        <option value="MERN Stack Developer">MERN Stack Developer</option>
+      </select>
+
+      <label for="role">Role:</label>
+      <input type="text" id="role" value="MERN Stack Developer">
+
+      <label for="skills">Your Skills:</label>
+      <textarea id="skills" placeholder="e.g., React, Node.js, MongoDB, Express" required></textarea>
+
+      <label for="location">Your Location:</label>
+      <input type="text" id="location" placeholder="location" required>
+
+      <label for="contact">Contact Number:</label>
+      <input type="tel" id="contact" placeholder="Enter your contact number" required>
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" placeholder="Enter your email address" required>
+
+      <button type="submit" class="btn">Apply Job</button>
+      <p class="success-message" id="successMsg">✅ Application Submitted Successfully!</p>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById("jobForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      // Get form data
+      const job = document.getElementById("job").value;
+      const role = document.getElementById("role").value;
+      const skills = document.getElementById("skills").value;
+      const location = document.getElementById("location").value;
+      const contact = document.getElementById("contact").value;
+      const email = document.getElementById("email").value;
+
+      if (!job || !skills || !location || !contact || !email) {
+        alert("⚠️ Please fill all fields properly!");
+        return;
+      }
+
+      // Show success message
+      document.getElementById("successMsg").style.display = "block";
+
+      // Reset form after 2 seconds
+      setTimeout(() => {
+        document.getElementById("jobForm").reset();
+        document.getElementById("successMsg").style.display = "none";
+      }, 2000);
+    });
+  </script>
+</body>
+</html>
